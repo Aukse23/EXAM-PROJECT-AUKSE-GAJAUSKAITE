@@ -1,0 +1,568 @@
+/* =========================================================
+   RADVILIŠKIS IN THREE LIGHTS – main stylesheet
+   One file for every page. Sections are in page order:
+   1. Colours & basics
+   2. Header (logo + language)
+   3. Home page (hero + route map)
+   4. Stop pages (station / park / wall)
+   5. Footer
+   6. Mobile (everything for small screens is at the bottom)
+   ========================================================= */
+
+
+/* ---------- 1. COLOURS & BASICS ---------- */
+
+/* All the colours live here, so changing the look = changing these lines */
+:root {
+  --cream: #f2e8da;      /* page background */
+  --tan: #d8bea6;        /* darker bands (hero, footer, image boxes) */
+  --card: #f5ece0;       /* card background */
+  --maroon: #6b0f1a;     /* buttons, borders, small labels */
+  --brown: #3b2a22;      /* main text colour */
+
+  --heading-font: "Playfair Display", Georgia, serif;
+  --body-font: "Montserrat", Arial, sans-serif;
+
+  --page-padding: 24px;  /* space on the left/right of every section */
+}
+
+* {
+  box-sizing: border-box; /* padding doesn't make boxes bigger */
+}
+
+/* The page is a column that is at least as tall as the screen,
+   so the footer can be pushed down to the very bottom (see footer) */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--cream);
+  color: var(--brown);
+  font-family: var(--body-font);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+h1, h2, h3 {
+  font-family: var(--heading-font);
+  margin: 0;
+}
+
+p {
+  margin: 0 0 8px;
+}
+
+a {
+  color: inherit;
+}
+
+/* All photos: fill their box and crop the edges instead of stretching.
+   Each photo class below only sets its size and border. */
+.card-photo,
+.hero-photo,
+.tips-photo,
+.next-photo {
+  display: block;
+  object-fit: cover;
+  background: var(--tan);  /* shows while the photo is loading */
+}
+
+/* The dark red pill button used everywhere */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 8px 20px;
+  background: var(--maroon);
+  color: white;
+  border-radius: 10px;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.button:hover {
+  opacity: 0.85;
+}
+
+
+/* ---------- 2. HEADER ---------- */
+
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px var(--page-padding);
+  border-bottom: 2px solid var(--maroon);
+}
+
+/* The logo picture – only the height is set, the width follows */
+.logo img {
+  display: block;   /* removes the small gap under images */
+  height: 64px;
+}
+
+/* Language picker: a button + a small hidden list (opened by script.js) */
+.language {
+  position: relative;
+}
+
+.language-button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: none;
+  font: inherit;
+  font-size: 16px;
+  color: var(--brown);
+  cursor: pointer;
+}
+
+.language-menu {
+  display: none;           /* hidden until the button is clicked */
+  position: absolute;
+  right: 0;
+  top: 100%;
+  margin: 4px 0 0;
+  padding: 4px 0;
+  list-style: none;
+  background: var(--card);
+  border: 1px solid var(--maroon);
+  border-radius: 8px;
+  z-index: 10;
+}
+
+.language-menu.open {
+  display: block;          /* script.js adds the "open" class */
+}
+
+.language-menu button {
+  display: block;
+  width: 100%;
+  padding: 4px 16px;
+  background: none;
+  border: none;
+  font: inherit;
+  color: var(--brown);
+  text-align: left;
+  cursor: pointer;
+}
+
+.language-menu button:hover {
+  background: var(--tan);
+}
+
+/* TRANSLATIONS
+   Every text is written twice in the HTML: once with lang="en"
+   and once with lang="lt". script.js changes the lang of the
+   <html> tag, and these two rules hide the language we don't need.
+   (!important makes sure no other rule can show the hidden text) */
+html[lang="en"] [lang="lt"],
+html[lang="lt"] [lang="en"] {
+  display: none !important;
+}
+
+
+/* ---------- 3. HOME PAGE ---------- */
+
+/* Big title band */
+.hero {
+  background: var(--tan);
+  text-align: center;
+  padding: 40px var(--page-padding);
+  border-bottom: 2px solid var(--maroon);
+}
+
+.hero h1 {
+  font-size: 56px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.hero p {
+  margin-top: 16px;
+  font-size: 22px;
+  font-style: italic;
+}
+
+/* The route: 3 cards placed on a grid, with a curvy line behind them.
+   Grid areas:  [stop1] [  .  ]
+                [  .  ] [stop3]   <- stop 3 sits top-right in the design,
+                [   stop2   ]        stop 2 sits in the middle below      */
+.route {
+  position: relative;      /* so the line can be placed inside it */
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-areas:
+    "stop1 stop3"
+    "stop2 stop2";
+  gap: 48px 60px;         /* 48px between the rows, 60px between the columns */
+  padding: 40px var(--page-padding);
+}
+
+.route .stop-1 { grid-area: stop1; }
+.route .stop-3 { grid-area: stop3; }
+.route .stop-2 {
+  grid-area: stop2;
+  justify-self: center;   /* middle of the row */
+  width: calc((100% - 60px) / 2);  /* same width as one column above */
+}
+
+/* The decorative black line – just an SVG stretched behind the cards */
+.route-line {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;   /* clicks go through it */
+}
+
+/* The phone version of the line is hidden on big screens */
+.route-line.mobile {
+  display: none;
+}
+
+/* One stop card on the home page */
+.route-card {
+  position: relative;
+  z-index: 1;             /* sits above the line */
+  display: flex;
+  align-items: center;    /* photo sits in the middle, next to the text */
+  gap: 16px;
+  padding: 10px;
+  background: var(--card);
+  border: 2px solid var(--maroon);
+  border-radius: 10px;
+}
+
+/* Stop 2 has the picture on the right */
+.route-card.reverse {
+  flex-direction: row-reverse;
+}
+
+/* Photo inside a home page card */
+.card-photo {
+  flex: 0 0 150px;
+  width: 150px;
+  height: 130px;
+  border: 2px solid var(--maroon);
+  border-radius: 12px;
+}
+
+.route-card h3 {
+  font-size: 14px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.route-card p {
+  font-size: 11px;
+  font-style: italic;
+}
+
+.route-card .button {
+  margin-top: 4px;
+}
+
+
+/* ---------- 4. STOP PAGES ---------- */
+
+/* Top band: the photo fills the whole band, the title card sits on top */
+.stop-hero {
+  position: relative;     /* so the photo can be placed inside it */
+  display: flex;
+  background: var(--tan);
+  padding: 12px var(--page-padding) 24px;
+  border-bottom: 2px solid var(--maroon);
+}
+
+.hero-photo {
+  position: absolute;     /* covers the band from edge to edge */
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.stop-hero-text {
+  position: relative;
+  z-index: 1;             /* keeps the title card above the photo */
+  flex: 0 0 40%;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 4px 20px 4px 12px;
+  background: var(--card);
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.title-card {
+  background: var(--card);
+  border: 1px solid var(--maroon);
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+
+.title-card .button {
+  display: flex;          /* full-width button */
+  margin: 8px 40px 0;
+}
+
+/* Little red "STOP #1" labels */
+.label {
+  color: var(--maroon);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.stop-title {
+  font-size: 36px;
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+
+.subtitle {
+  font-style: italic;
+  margin: 0;
+}
+
+/* Normal content sections */
+.section {
+  padding: 16px var(--page-padding);
+}
+
+.section h2 {
+  font-size: 22px;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+/* "About" text in two columns */
+.two-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  font-size: 12px;
+}
+
+.two-columns h4 {
+  margin: 12px 0 2px;
+  color: var(--maroon);
+  font-size: 12px;
+}
+
+/* Photography tips: 3 cards + 1 gallery box, on a tan strip */
+.tips {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin-bottom: 24px;    /* room before the next section or the footer */
+  padding: 0 var(--page-padding);
+  background: linear-gradient(transparent 10%, var(--tan) 10%, var(--tan) 90%, transparent 90%);
+}
+
+.tip-card {
+  background: var(--card);
+  border: 1px solid var(--maroon);
+  border-radius: 8px;
+  padding: 12px;
+  min-height: 120px;
+}
+
+.tip-card h3 {
+  font-size: 18px;
+  font-weight: 500;
+  margin: 4px 0;
+}
+
+.tip-card p {
+  font-size: 12px;
+}
+
+/* Gallery photo next to the tips – as tall as the tip cards */
+.tips-photo {
+  width: 100%;
+  height: 0;              /* the photo doesn't decide the row height... */
+  min-height: 100%;       /* ...it just stretches to match the tip cards */
+  border: 1px solid var(--maroon);
+  border-radius: 8px;
+  cursor: zoom-in;        /* magnifying glass shows it can be clicked */
+  transition: transform 0.2s;
+}
+
+.tips-photo:hover {
+  transform: scale(1.03); /* small "lift" on hover */
+}
+
+/* Zoomed photo: dark layer over the whole page (made by script.js) */
+.zoom-box {
+  display: none;          /* hidden until a photo is clicked */
+  position: fixed;        /* stays on screen even when scrolling */
+  inset: 0;
+  z-index: 100;           /* above everything else */
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(0, 0, 0, 0.85);
+  cursor: zoom-out;
+}
+
+.zoom-box.open {
+  display: flex;          /* script.js adds "open" to show it */
+}
+
+.zoom-box img {
+  max-width: 100%;        /* never bigger than the screen */
+  max-height: 100%;
+  border: 2px solid var(--maroon);
+  border-radius: 8px;
+}
+
+.zoom-close {
+  position: absolute;
+  top: 10px;
+  right: 20px;
+  color: white;
+  font-size: 40px;
+  line-height: 1;
+}
+
+/* "Continue the route" cards */
+.next-stops {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  margin-bottom: 24px;    /* room before the footer */
+}
+
+.next-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 6px 6px 6px 10px;
+  background: var(--card);
+  border: 1px solid var(--maroon);
+  border-radius: 8px;
+  text-decoration: none;
+}
+
+.next-card h3 {
+  font-size: 16px;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+/* Photo on the right half of the card */
+.next-photo {
+  flex: 0 0 55%;          /* always a bit more than half of the card */
+  width: 55%;
+  height: 80px;
+  margin-left: auto;      /* pushes it to the right edge */
+  border-radius: 6px;
+}
+
+
+/* ---------- 5. FOOTER ---------- */
+
+.site-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  margin-top: auto;       /* takes all the free space above -> sits at the bottom */
+  padding: 16px var(--page-padding);
+  background: var(--tan);
+  border-top: 2px solid var(--maroon);
+}
+
+.site-footer h2 {
+  font-size: 18px;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.site-footer p {
+  max-width: 600px;
+  font-size: 11px;
+}
+
+.footer-links {
+  display: flex;
+  gap: 32px;
+  font-size: 15px;
+}
+
+
+/* ---------- 6. MOBILE (screens narrower than 700px) ---------- */
+
+@media (max-width: 700px) {
+  :root {
+    --page-padding: 12px;
+  }
+
+  .logo img { height: 44px; }   /* smaller logo on phones */
+  .language-text { display: none; }   /* only the globe icon on phones */
+
+  /* Home */
+  .hero h1 { font-size: 28px; }
+  .hero p { font-size: 12px; }
+
+  .route {
+    display: flex;            /* stack the cards on top of each other */
+    flex-direction: column;
+    gap: 20px;
+  }
+  /* Swap the lines: hide the wide one, show the phone one */
+  .route-line.desktop { display: none; }
+  .route-line.mobile { display: block; }
+  .route-card { width: 85%; }
+  .route .stop-2 { width: 85%; align-self: flex-end; }  /* zig-zag effect */
+
+  .card-photo { flex-basis: 70px; width: 70px; height: 70px; }
+  .route-card h3 { font-size: 10px; }
+  .route-card p { font-size: 8px; }
+  .route-card .button { font-size: 9px; padding: 4px 10px; }
+
+  /* Stop pages: photo first, then the title */
+  .stop-hero {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    background: none;
+    padding: 0;
+    border: none;
+  }
+  /* the photo goes back into the normal flow, as a strip above the title */
+  .hero-photo { position: static; height: 110px; margin-bottom: 8px; }
+  .stop-hero-text { padding: 0 var(--page-padding); }
+  .back-link { display: none; }
+  .title-card { background: none; border: none; padding: 0; }
+  .title-card .button { margin: 8px 0 0; }
+  .stop-title { font-size: 24px; }
+
+  .two-columns { gap: 12px; font-size: 9px; }
+
+  .tips {
+    grid-template-columns: 1fr 1fr 1fr 0.4fr; /* small gallery column */
+    gap: 6px;
+  }
+  .tip-card { padding: 6px; }
+  .tip-card h3 { font-size: 11px; }
+  .tip-card p { font-size: 7px; }
+
+  .next-stops { grid-template-columns: 1fr; gap: 8px; }
+  .next-card h3 { font-size: 12px; }
+  .next-photo { height: 56px; }
+
+  /* Footer: links go under the text */
+  .site-footer { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .site-footer h2 { font-size: 13px; }
+  .site-footer p { font-size: 8px; }
+  .footer-links { font-size: 10px; gap: 16px; }
+}

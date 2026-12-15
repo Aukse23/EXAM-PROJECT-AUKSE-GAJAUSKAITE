@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<!-- lang="en" is the starting language; script.js changes it to "lt" -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Railway Station – Radviliškis in Three Lights</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,700;1,400;1,700&family=Playfair+Display:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="site-header">
+    <a href="index.html" class="logo"><img src="logo.png" alt="Radviliškis in Three Lights – home"></a>
+    <div class="language">
+      <button class="language-button">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/>
+        </svg>
+        <span class="language-text"><span lang="en">Language</span><span lang="lt">Kalba</span></span> &#8964;
+      </button>
+      <ul class="language-menu">
+        <li><button data-set-lang="en">English</button></li>
+        <li><button data-set-lang="lt">Lietuvių</button></li>
+      </ul>
+    </div>
+  </header>
+
+
+  <!-- ===== STOP TITLE + MAIN PHOTO ===== -->
+  <section class="stop-hero">
+    <div class="stop-hero-text">
+      <a href="index.html" class="back-link">&lsaquo;&nbsp; <span lang="en">Back</span><span lang="lt">Atgal</span></a>
+      <div class="title-card">
+        <p class="label"><span lang="en">Stop #1</span><span lang="lt">Stotelė Nr. 1</span></p>
+        <h1 class="stop-title" lang="en">Railway Station</h1>
+        <h1 class="stop-title" lang="lt">Geležinkelio stotis</h1>
+        <p class="subtitle" lang="en">Radviliškis in Three Lights</p>
+        <p class="subtitle" lang="lt">Radviliškis trijose šviesose</p>
+        <!-- Opens Google Maps with directions to this stop (new tab).
+             To change the place, edit the text after "destination=" -->
+        <a href="https://www.google.com/maps/dir/?api=1&destination=Radviliškio+geležinkelio+stotis,+Laisvės+al.+15,+82001+Radviliškis,+Lithuania" class="button" target="_blank" rel="noopener"><span lang="en">Get directions</span><span lang="lt">Rodyti kelią</span></a>
+      </div>
+    </div>
+    <img class="hero-photo" src="images/station-hero.jpg" alt="Radviliškis railway station building">
+  </section>
+
+
+  <!-- ===== ABOUT ===== -->
+  <section class="section">
+    <h2 lang="en">About the station</h2>
+    <h2 lang="lt">Apie stotį</h2>
+    <div class="two-columns">
+      <!-- English -->
+      <div lang="en">
+        <h4>1871 Heritage</h4>
+        <p>One of Lithuania's largest railway junctions, shaping the town's identity. For generations, the station and locomotive depot were the beating heart of local life, keeping authentic layouts and equipment from different eras.</p>
+        <p><b>Saved from Destruction</b> In 1944, train driver Romualdas Petkevičius bravely disarmed German mines, saving the station's infrastructure from ruin.</p>
+      </div>
+      <div lang="en">
+        <h4>Two Stories in Iron</h4>
+        <p>Home to the rare TE-4567 steam locomotive—a 1944 Berlin-built war trophy and the only one of its kind in Lithuania—alongside a historic deportation memorial wagon.</p>
+        <p><b>A Silent Witness</b> During the Soviet period, around 3,000 people were deported through this junction, including 30 local families in June 1941. Opened to the public in 2012, the wagon stands as a quiet place of remembrance.</p>
+      </div>
+      <!-- Lithuanian -->
+      <div lang="lt">
+        <h4>1871 m. paveldas</h4>
+        <p>Vienas didžiausių Lietuvos geležinkelio mazgų, formavęs miesto tapatybę. Ištisas kartas stotis ir lokomotyvų depas buvo vietos gyvenimo širdis, išsaugojusi autentišką skirtingų epochų išplanavimą ir įrangą.</p>
+        <p><b>Išgelbėta nuo sunaikinimo</b> 1944 m. mašinistas Romualdas Petkevičius drąsiai išminavo vokiečių minas ir išgelbėjo stoties infrastruktūrą.</p>
+      </div>
+      <div lang="lt">
+        <h4>Dvi istorijos geležyje</h4>
+        <p>Čia stovi retas garvežys TE-4567 – 1944 m. Berlyne pagamintas karo trofėjus, vienintelis toks Lietuvoje, – ir istorinis tremties memorialinis vagonas.</p>
+        <p><b>Tylus liudininkas</b> Sovietmečiu per šį mazgą ištremta apie 3 000 žmonių, tarp jų – 30 vietos šeimų 1941 m. birželį. Lankytojams atvertas 2012 m., vagonas stovi kaip tyli atminimo vieta.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===== PHOTOGRAPHY TIPS ===== -->
+  <section class="section">
+    <h2 lang="en">Photography tips</h2>
+    <h2 lang="lt">Fotografavimo patarimai</h2>
+  </section>
+  <div class="tips">
+    <div class="tip-card">
+      <p class="label">01</p>
+      <h3 lang="en">Leading lines</h3>
+      <h3 lang="lt">Vedančiosios linijos</h3>
+      <p lang="en">Use the tracks and platform edges to lead the eye through the frame.</p>
+      <p lang="lt">Naudokite bėgius ir perono kraštus, kad nukreiptumėte žvilgsnį per kadrą.</p>
+    </div>
+    <div class="tip-card">
+      <p class="label">02</p>
+      <h3 lang="en">Iron details</h3>
+      <h3 lang="lt">Geležinės detalės</h3>
+      <p lang="en">Frame the locomotive's wheels or metalwork for a tighter composition.</p>
+      <p lang="lt">Įrėminkite garvežio ratus ar metalo detales glaudesnei kompozicijai.</p>
+    </div>
+    <div class="tip-card">
+      <p class="label">03</p>
+      <h3 lang="en">Quiet frames</h3>
+      <h3 lang="lt">Tylūs kadrai</h3>
+      <p lang="en">Leave breathing room around the memorial wagon and photograph it respectfully.</p>
+      <p lang="lt">Palikite erdvės aplink memorialinį vagoną ir fotografuokite jį pagarbiai.</p>
+    </div>
+    <img class="tips-photo" src="images/station-tracks.jpg" alt="Railway tracks and the brick water tower">
+  </div>
+
+
+  <!-- ===== CONTINUE THE ROUTE ===== -->
+  <section class="section">
+    <h2 lang="en">Continue the route</h2>
+    <h2 lang="lt">Tęskite maršrutą</h2>
+    <div class="next-stops">
+      <a href="park.html" class="next-card">
+        <div>
+          <p class="label"><span lang="en">Stop #2</span><span lang="lt">Stotelė Nr. 2</span></p>
+          <h3 lang="en">Eibariškių Park</h3>
+          <h3 lang="lt">Eibariškių parkas</h3>
+        </div>
+        <img class="next-photo" src="images/park-hero.jpg" alt="Snowy path in Eibariškių Park">
+      </a>
+      <a href="wall.html" class="next-card">
+        <div>
+          <p class="label"><span lang="en">Stop #3</span><span lang="lt">Stotelė Nr. 3</span></p>
+          <h3 lang="en">Painted Wall</h3>
+          <h3 lang="lt">Tapyta siena</h3>
+        </div>
+        <img class="next-photo" src="images/wall-hero.jpg" alt="The 45-meter painted wall">
+      </a>
+    </div>
+  </section>
+
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div>
+      <h2 lang="en">About this page</h2>
+      <h2 lang="lt">Apie šį puslapį</h2>
+      <p lang="en"><i>Radviliškis in Three Lights</i> is a curated visual guide inviting you to rediscover familiar places from a fresh perspective. Follow a one-day route across three distinct locations, complete with local stories and photography tips to capture each moment.</p>
+      <p lang="lt"><i>Radviliškis trijose šviesose</i> – tai kuruotas vizualinis gidas, kviečiantis naujai atrasti pažįstamas vietas. Nueikite vienos dienos maršrutą per tris skirtingas vietas – su vietos istorijomis ir fotografavimo patarimais kiekvienai akimirkai užfiksuoti.</p>
+    </div>
+    <nav class="footer-links">
+      <a href="index.html#route"><span lang="en">The Route</span><span lang="lt">Maršrutas</span></a>
+      <a href="index.html"><span lang="en">Home</span><span lang="lt">Pradžia</span></a>
+    </nav>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

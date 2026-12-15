@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<!-- lang="en" is the starting language; script.js changes it to "lt" -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eibariškių Park – Radviliškis in Three Lights</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,700;1,400;1,700&family=Playfair+Display:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="site-header">
+    <a href="index.html" class="logo"><img src="logo.png" alt="Radviliškis in Three Lights – home"></a>
+    <div class="language">
+      <button class="language-button">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/>
+        </svg>
+        <span class="language-text"><span lang="en">Language</span><span lang="lt">Kalba</span></span> &#8964;
+      </button>
+      <ul class="language-menu">
+        <li><button data-set-lang="en">English</button></li>
+        <li><button data-set-lang="lt">Lietuvių</button></li>
+      </ul>
+    </div>
+  </header>
+
+
+  <!-- ===== STOP TITLE + MAIN PHOTO ===== -->
+  <section class="stop-hero">
+    <div class="stop-hero-text">
+      <a href="index.html" class="back-link">&lsaquo;&nbsp; <span lang="en">Back</span><span lang="lt">Atgal</span></a>
+      <div class="title-card">
+        <p class="label"><span lang="en">Stop #2</span><span lang="lt">Stotelė Nr. 2</span></p>
+        <h1 class="stop-title" lang="en">Eibariškių Park</h1>
+        <h1 class="stop-title" lang="lt">Eibariškių parkas</h1>
+        <p class="subtitle" lang="en">Radviliškis in Three Lights</p>
+        <p class="subtitle" lang="lt">Radviliškis trijose šviesose</p>
+        <!-- Opens Google Maps with directions to this stop (new tab).
+             To change the place, edit the text after "destination=" -->
+        <a href="https://www.google.com/maps/dir/?api=1&destination=Eibariškių+parkas,+Šiaulių+g.,+82143+Radviliškis,+Lithuania" class="button" target="_blank" rel="noopener"><span lang="en">Get directions</span><span lang="lt">Rodyti kelią</span></a>
+      </div>
+    </div>
+    <img class="hero-photo" src="images/park-hero.jpg" alt="Snowy path in Eibariškių Park">
+  </section>
+
+
+  <!-- ===== ABOUT ===== -->
+  <section class="section">
+    <h2 lang="en">About the park</h2>
+    <h2 lang="lt">Apie parką</h2>
+    <div class="two-columns">
+      <!-- English -->
+      <div lang="en">
+        <h4>30 Hectares of Daylight</h4>
+        <p>A spacious green park with a pond, walking and cycling paths, a bog trail, and a hedge maze—ideal for bright midday light.</p>
+      </div>
+      <div lang="en">
+        <h4>Tower &amp; Town Contrast</h4>
+        <p>Climb the 9 m wooden lookout tower with three viewing levels and the town coat-of-arms flag on top to see water, paths, and town rooftops together.</p>
+      </div>
+      <!-- Lithuanian -->
+      <div lang="lt">
+        <h4>30 hektarų dienos šviesos</h4>
+        <p>Erdvus žalias parkas su tvenkiniu, pėsčiųjų ir dviračių takais, pelkių taku ir gyvatvorių labirintu – puikiai tinka ryškiai vidurdienio šviesai.</p>
+      </div>
+      <div lang="lt">
+        <h4>Bokšto ir miesto kontrastas</h4>
+        <p>Užlipkite į 9 m medinį apžvalgos bokštą su trimis apžvalgos aikštelėmis ir miesto herbo vėliava viršuje – vienu metu pamatysite vandenį, takus ir miesto stogus.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===== PHOTOGRAPHY TIPS ===== -->
+  <section class="section">
+    <h2 lang="en">Photography tips</h2>
+    <h2 lang="lt">Fotografavimo patarimai</h2>
+  </section>
+  <div class="tips">
+    <div class="tip-card">
+      <p class="label">01</p>
+      <h3 lang="en">Elevated angles</h3>
+      <h3 lang="lt">Vaizdas iš aukštai</h3>
+      <p lang="en">Shoot from the lookout tower looking down at the pond, reed island, and winding paths.</p>
+      <p lang="lt">Fotografuokite nuo apžvalgos bokšto žemyn – į tvenkinį, nendrių salą ir vingiuojančius takus.</p>
+    </div>
+    <div class="tip-card">
+      <p class="label">02</p>
+      <h3 lang="en">Water and wood textures</h3>
+      <h3 lang="lt">Vandens ir medžio faktūros</h3>
+      <p lang="en">Capture reflections on the pond alongside the raw wooden boards of the tower and bog trail.</p>
+      <p lang="lt">Užfiksuokite atspindžius tvenkinyje kartu su šiurkščiomis medinėmis bokšto ir pelkių tako lentomis.</p>
+    </div>
+    <div class="tip-card">
+      <p class="label">03</p>
+      <h3 lang="en">Nature meets town</h3>
+      <h3 lang="lt">Gamta ir miestas</h3>
+      <p lang="en">Frame the green park in the foreground against the town skyline and chimneys in the distance.</p>
+      <p lang="lt">Žalią parką priekiniame plane sugretinkite su miesto siluetu ir kaminais tolumoje.</p>
+    </div>
+    <img class="tips-photo" src="images/park-tower.jpg" alt="Wooden lookout tower with the town flag">
+  </div>
+
+
+  <!-- ===== CONTINUE THE ROUTE (only one stop left) ===== -->
+  <section class="section">
+    <h2 lang="en">Continue the route</h2>
+    <h2 lang="lt">Tęskite maršrutą</h2>
+    <div class="next-stops">
+      <a href="wall.html" class="next-card">
+        <div>
+          <p class="label"><span lang="en">Stop #3</span><span lang="lt">Stotelė Nr. 3</span></p>
+          <h3 lang="en">Painted Wall</h3>
+          <h3 lang="lt">Tapyta siena</h3>
+        </div>
+        <img class="next-photo" src="images/wall-hero.jpg" alt="The 45-meter painted wall">
+      </a>
+    </div>
+  </section>
+
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div>
+      <h2 lang="en">About this page</h2>
+      <h2 lang="lt">Apie šį puslapį</h2>
+      <p lang="en"><i>Radviliškis in Three Lights</i> is a curated visual guide inviting you to rediscover familiar places from a fresh perspective. Follow a one-day route across three distinct locations, complete with local stories and photography tips to capture each moment.</p>
+      <p lang="lt"><i>Radviliškis trijose šviesose</i> – tai kuruotas vizualinis gidas, kviečiantis naujai atrasti pažįstamas vietas. Nueikite vienos dienos maršrutą per tris skirtingas vietas – su vietos istorijomis ir fotografavimo patarimais kiekvienai akimirkai užfiksuoti.</p>
+    </div>
+    <nav class="footer-links">
+      <a href="index.html#route"><span lang="en">The Route</span><span lang="lt">Maršrutas</span></a>
+      <a href="index.html"><span lang="en">Home</span><span lang="lt">Pradžia</span></a>
+    </nav>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

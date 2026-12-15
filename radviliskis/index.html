@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<!-- lang="en" is the starting language; script.js changes it to "lt" -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Radviliškis in Three Lights</title>
+
+  <!-- Fonts from Google: Playfair Display for headings, Montserrat for text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,700;1,400;1,700&family=Playfair+Display:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ===== HEADER (same on every page) ===== -->
+  <header class="site-header">
+    <a href="index.html" class="logo"><img src="logo.png" alt="Radviliškis in Three Lights – home"></a>
+
+    <div class="language">
+      <button class="language-button">
+        <!-- globe icon -->
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/>
+        </svg>
+        <span class="language-text"><span lang="en">Language</span><span lang="lt">Kalba</span></span> &#8964;
+      </button>
+      <!-- data-set-lang tells script.js which language to switch to -->
+      <ul class="language-menu">
+        <li><button data-set-lang="en">English</button></li>
+        <li><button data-set-lang="lt">Lietuvių</button></li>
+      </ul>
+    </div>
+  </header>
+
+
+  <!-- ===== HERO: big title ===== -->
+  <section class="hero">
+    <h1 lang="en">RADVILIŠKIS IN THREE LIGHTS</h1>
+    <h1 lang="lt">RADVILIŠKIS TRIJOSE ŠVIESOSE</h1>
+    <p lang="en">One day, three places, and your camera.<br>Familiar places, seen differently.</p>
+    <p lang="lt">Viena diena, trys vietos ir jūsų fotoaparatas.<br>Pažįstamos vietos, pamatytos kitaip.</p>
+  </section>
+
+
+  <!-- ===== THE ROUTE: three stop cards ===== -->
+  <main class="route" id="route">
+
+    <!-- Decorative line that "connects" the cards on big screens -->
+    <svg class="route-line desktop" viewBox="0 0 1000 600" preserveAspectRatio="none">
+      <path d="M330 60 C 420 100, 420 240, 300 260
+               C 120 290, 120 560, 250 560
+               C 330 560, 350 520, 360 480
+               M 650 440 C 720 440, 700 540, 800 530
+               C 960 520, 940 380, 820 330
+               C 720 290, 640 330, 600 260
+               C 540 250, 520 150, 580 110
+               C 640 70, 660 60, 690 70"
+            fill="none" stroke="black" stroke-width="3" vector-effect="non-scaling-stroke"/>
+    </svg>
+
+    <!-- Phone version of the line: card 1 -> card 2 on the right side,
+         card 2 -> card 3 on the left side. The ends hide behind the cards. -->
+    <svg class="route-line mobile" viewBox="0 0 100 100" preserveAspectRatio="none">
+      <path d="M80 18 C 100 20, 100 30, 92 40
+               M20 55 C 0 58, 0 68, 10 76"
+            fill="none" stroke="black" stroke-width="2" vector-effect="non-scaling-stroke"/>
+    </svg>
+
+    <!-- Stop 1 -->
+    <article class="route-card stop-1">
+      <img class="card-photo" src="images/station.jpg" alt="Radviliškis railway station building">
+      <div>
+        <h3 lang="en">Stop #1: Railway Station</h3>
+        <h3 lang="lt">Stotelė Nr. 1: Geležinkelio stotis</h3>
+        <p lang="en"><b>1871 Heritage:</b> One of Lithuania's largest railway junctions, shaping the town's identity.</p>
+        <p lang="lt"><b>1871 m. paveldas:</b> Vienas didžiausių Lietuvos geležinkelio mazgų, formavęs miesto tapatybę.</p>
+        <p lang="en"><b>Two Stories in Iron:</b> Home to the rare TE-4567 steam locomotive and a historic deportation memorial wagon.</p>
+        <p lang="lt"><b>Dvi istorijos geležyje:</b> Čia stovi retas garvežys TE-4567 ir istorinis tremties memorialinis vagonas.</p>
+        <a href="station.html" class="button"><span lang="en">Learn more about this</span><span lang="lt">Sužinokite daugiau</span> &rarr;</a>
+      </div>
+    </article>
+
+    <!-- Stop 2 (picture on the right, so it gets the "reverse" class) -->
+    <article class="route-card reverse stop-2">
+      <img class="card-photo" src="images/park.jpg" alt="Snowy path in Eibariškių Park">
+      <div>
+        <h3 lang="en">Stop #2: Eibariškių Park</h3>
+        <h3 lang="lt">Stotelė Nr. 2: Eibariškių parkas</h3>
+        <p lang="en"><b>30 Hectares of Nature:</b> A green oasis with a scenic pond, a wooden bog trail, and a hedge maze.</p>
+        <p lang="lt"><b>30 hektarų gamtos:</b> Žalia oazė su vaizdingu tvenkiniu, mediniu pelkių taku ir gyvatvorių labirintu.</p>
+        <p lang="en"><b>9 m Lookout Tower:</b> Climb up for panoramic views of both the park's water and the town skyline.</p>
+        <p lang="lt"><b>9 m apžvalgos bokštas:</b> Užlipkite ir pasigrožėkite panorama – ir parko vandenimis, ir miesto siluetu.</p>
+        <a href="park.html" class="button"><span lang="en">Learn more about this</span><span lang="lt">Sužinokite daugiau</span> &rarr;</a>
+      </div>
+    </article>
+
+    <!-- Stop 3 -->
+    <article class="route-card stop-3">
+      <img class="card-photo" src="images/wall-horse-card.jpg" alt="Painted horse on the mural wall">
+      <div>
+        <h3 lang="en">Stop #3: Painted Wall</h3>
+        <h3 lang="lt">Stotelė Nr. 3: Tapyta siena</h3>
+        <p lang="en"><b>45-Meter Masterpiece:</b> Created in just four days and nights by five international street artists.</p>
+        <p lang="lt"><b>45 metrų šedevras:</b> Sukurtas vos per keturias dienas ir naktis penkių tarptautinių gatvės menininkų.</p>
+        <p lang="en"><b>Living Canvas:</b> Part of a multi-year residency bringing contemporary art directly to the town's streets.</p>
+        <p lang="lt"><b>Gyva drobė:</b> Daugiametės rezidencijos dalis, atnešanti šiuolaikinį meną tiesiai į miesto gatves.</p>
+        <a href="wall.html" class="button"><span lang="en">Learn more about this</span><span lang="lt">Sužinokite daugiau</span> &rarr;</a>
+      </div>
+    </article>
+
+  </main>
+
+
+  <!-- ===== FOOTER (same on every page) ===== -->
+  <footer class="site-footer">
+    <div>
+      <h2 lang="en">About this page</h2>
+      <h2 lang="lt">Apie šį puslapį</h2>
+      <p lang="en"><i>Radviliškis in Three Lights</i> is a curated visual guide inviting you to rediscover familiar places from a fresh perspective. Follow a one-day route across three distinct locations, complete with local stories and photography tips to capture each moment.</p>
+      <p lang="lt"><i>Radviliškis trijose šviesose</i> – tai kuruotas vizualinis gidas, kviečiantis naujai atrasti pažįstamas vietas. Nueikite vienos dienos maršrutą per tris skirtingas vietas – su vietos istorijomis ir fotografavimo patarimais kiekvienai akimirkai užfiksuoti.</p>
+    </div>
+    <nav class="footer-links">
+      <a href="index.html#route"><span lang="en">The Route</span><span lang="lt">Maršrutas</span></a>
+      <a href="index.html"><span lang="en">Home</span><span lang="lt">Pradžia</span></a>
+    </nav>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
